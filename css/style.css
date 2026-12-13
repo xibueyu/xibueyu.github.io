@@ -1,0 +1,550 @@
+@charset "utf-8";
+
+/*初始化*/
+* {
+    margin: 0;
+    padding: 0;
+}
+
+ul {
+    list-style: none;
+}
+
+/* 不需要超链接的点 */
+a {
+    text-decoration: none;
+}
+
+/* 不需要超链接下划线 */
+
+.header {
+    width: 100%;
+    height: 380px;
+    border-bottom: 1px solid #a7a7a7;
+    background-color: #0a0c29;
+
+
+}
+
+.header-in {
+    width: 1000px;
+    height: 380px;
+    margin: 0 auto;
+    background: url(../images/tou.jpg)no-repeat;
+}
+
+.search {
+    width: 199px;
+    height: 40px;
+    float: right;
+    margin-top: 300px;
+    margin-right: 15px;
+
+}
+
+/* 浮动向右时不能调left参数 */
+.search input {
+    width: 158px;
+    height: 31px;
+    background: url(../images/input.png) no-repeat;
+    border: 0;
+    float: left;
+    color: #7e7e7e;
+    padding-left: 8px;
+    border-radius: 8px 0 0 8px;
+}
+
+/* 因为文件在css文件夹无images图片要在images前面加../跳出本文件夹，no-repeat不重叠不平铺 */
+.search button {
+    width: 33px;
+    height: 31px;
+    background: url(../images/button.png) no-repeat;
+    border: 0;
+    float: left;
+    border-radius: 0 8px 8px 0;
+}
+
+.nav {
+    width: 100%;
+    height: 55px;
+    background-image: linear-gradient(0deg, #254e7eb9, #fff);
+    /* 线性渐变，从中间向四周散,0deg（0度）向上渐变 */
+    position: relative;
+    z-index: 99;
+}
+
+.nav-in {
+    width: 980px;
+    height: 55px;
+    margin: 0 auto;
+    position: absolute;
+    left: 50%;
+    margin-left: -400px;
+}
+
+/* 对第一级li起效果，不对第二级 */
+.nav-in>ul>li {
+    width: 200px;
+    height: 55px;
+    float: left;
+    text-align: center;
+    line-height: 55px;
+    /* 行高line-height等于高度height能实现文本垂直居中 */
+}
+
+.nav-in a {
+    font: bold 16px "微软雅黑";
+    color: black;
+    /* z-index: 99; */
+    /*堆叠顺序为99：在图片之上*/
+}
+
+a:link,
+a:visited {
+    color: #000;
+    text-decoration: none;
+}
+
+/*超链接默认颜色和被访问后为黑色，取消超链接下划线效果*/
+a:hover {
+    color: rgb(74, 24, 155);
+    /* text-decoration: underline; */
+}
+
+/*悬停时显示颜色为紫色，显示下划线*/
+.nav-in ul li ul {
+    background-color: rgba(62, 80, 134, 0.4);
+    /* rgba透明度，alpha透明值参数为0——1 */
+    text-align: center;
+    padding-left: 15px;
+    /* padding-left: 以body为参考偏移; */
+    display: none;
+}
+
+.nav-in ul li ul li {
+    width: 180px;
+}
+
+.nav-in ul li:hover ul {
+    display: block;
+    /*下拉列表，鼠标悬停时以块状元素占据一行*/
+    position: absolute;
+}
+
+.one-one {
+    width: 915px;
+    height: 400px;
+    margin: 20px auto;
+}
+
+.one-lunbo {
+    width: 600px;
+    float: right;
+}
+
+.one-zi {
+    width: 300px;
+    height: 310px;
+    float: left;
+    background-color: rgba(230, 229, 229, 0.527);
+    /* rgba透明度，alpha透明值参数为0——1 */
+}
+
+.one-zi ul li {
+    display: block;
+    text-indent: 1.5em;
+    font-size: 15px;
+    margin: 10px;
+}
+
+/* 第一页面主内容 */
+.one-main {
+    width: 980px;
+    height: 600px;
+    margin: 0 auto;
+    padding-bottom: 100px;
+}
+
+.om-l {
+    width: 600px;
+    float: left;
+    border: 1px solid #d1d1d1;
+    border-radius: 8px;
+}
+
+.om-l h2 {
+    height: 50px;
+    font-size: 30px;
+    color: #f7f5f5;
+    background: url(../images/one5.png) no-repeat;
+    background-color: #21367f;
+    letter-spacing: 2px;
+    border-radius: 8px 8px 0 0;
+}
+
+.om-l p {
+    margin-bottom: 5px;
+    /* text-decoration: underline; */
+    border-bottom: 1px dashed rgba(222, 222, 222, 0.634);
+    line-height: 38px;
+    padding: 0 10px;
+    letter-spacing: 3px;
+
+}
+
+.om-l p:hover {
+    background-color: #c0c0c071;
+}
+
+.om-r {
+    width: 300px;
+    float: right;
+    margin-right: 50px;
+}
+
+.om-r img {
+    width: 280px;
+    margin: 5px;
+    border-radius: 8px;
+}
+
+/*      第二页面 */
+.two-tou {
+    width: 310px;
+    margin: 0 auto;
+    height: 120px;
+}
+
+.two-tou img {
+    padding-top: 50px;
+    width: 250px;
+}
+
+.two-main {
+    width: 900px;
+    margin: 0 auto;
+    height: 1600px;
+}
+
+.two-main h1 {
+    padding: 15px;
+    text-align: center;
+    font-size: 20px;
+}
+
+.two-main h2 {
+    font-size: 15px;
+    color: #9c9b9b;
+    text-align: center;
+    letter-spacing: 2px;
+    padding: 10px;
+}
+
+.two-main img {
+    width: 320px;
+    height: 240px;
+    float: left;
+    padding: 20px;
+    transition: all 0.5s;
+}
+
+.two-main img:hover {
+    transform: scale(1.1);
+}
+
+.two-main p {
+    font-style: 15px;
+    letter-spacing: 1px;
+    line-height: 30px;
+    padding: 20px 0 20px 0;
+}
+
+.two-main iframe {
+    width: 100%;
+    height: 500px;
+}
+
+.R-float {
+    width: 180px;
+    top: 500px;
+    right: 0;
+    background-color: #efefef9f;
+    line-height: 30px;
+    position: absolute;
+    /*绝对定位 */
+}
+
+.R-float img {
+    width: 250px;
+    height: 40px;
+}
+
+.R-float p {
+    width: 150px;
+    height: 30px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-left: 10px;
+}
+
+.R-float p:hover {
+    background-color: #c0c0c071;
+}
+
+.two-main-u {
+    width: 200px;
+    margin: 20px auto;
+    height: 250px;
+}
+
+.two-main-u img {
+    width: 200px;
+}
+
+.two-main-u p {
+    text-align: center;
+    color: #737373;
+}
+
+
+/*        第三页面 */
+.three-tou {
+    width: 800px;
+    height: 20px;
+    margin: 10px auto;
+}
+
+.square-container {
+    perspective: 800px;
+    width: 750px;
+    height: 460px;
+    margin: 100px auto;
+}
+
+.square {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.8s ease-in-out;
+}
+
+.square:hover {
+    transform: rotateY(180deg);
+}
+
+.front,
+.back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.square img {
+    width: 100%;
+    height: 100%;
+}
+
+.back {
+    transform: rotateY(180deg);
+}
+
+.three-shou {
+    position: absolute;
+    /*绝对定位 */
+    top: 650px;
+    right: 200px;
+    width: 300px;
+}
+
+.three-shou img {
+    width: 300px;
+    transition: all 3s;
+    /* 整个变化所需时间为3s */
+}
+
+.three-shou img:hover {
+    transform: scale(1.2);
+    /* 放大一点二倍 */
+    opacity: 0;
+    /* 透明度接近为0 */
+}
+
+.three-main-top{
+    width: 980px;
+    height: 230px;
+    margin: 0 auto;
+    line-height: 30px;
+
+}
+.three-main-under{
+    width: 980px;
+    height: 400px;
+    margin: 0 auto;
+    line-height: 30px;
+
+}
+.three-main-top h2,
+.three-main-under h2{
+    padding: 10px;
+}
+.three-main-zhong {
+    width: 1100px;
+    height: 600px;
+    margin: 0 auto;
+}
+.tz-l img{
+    padding: 20px 10px 0 0;
+    width: 320px;
+    float: left;
+
+}
+.tz-r{
+    padding-top: 30px;
+}
+.tzr-x{
+    width: 350px;
+    height: 250px;
+    float: left;
+    margin: 10px;
+    overflow: hidden;/*溢出隐藏*/
+}
+.tz-r img{
+    width: 350px;
+    height: 250px;
+    transition: all 1s;
+    border-radius: 20px;
+}
+.tz-r img:hover{
+    margin-left: -10px;
+}
+/*      第四页面 */
+.four-zi {
+    /* margin: 100px 0 0; */
+    width: 350px;
+    margin: 0 auto;
+}
+
+.four-zi h2 {
+    padding-top: 100px;
+    font-size: 30px;
+    text-indent: 2.5em;
+}
+
+.four-zi p {
+    color: #9b9898;
+    font-size: 20px;
+}
+
+.four-main {
+    width: 980px;
+    height: 650px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.four-main img {
+    width: 100px;
+    height: 100px;
+    position: absolute;
+    top: 50px;
+    left: 15px;
+}
+
+.four-main h2 {
+    margin: 15px;
+}
+
+.four-main p {
+    color: #9b9898;
+    font-size: 15px;
+}
+
+.zhong {
+    width: 448px;
+    margin: 10px 20px;
+    height: 170px;
+    float: left;
+    border: 1px solid#adadad99;
+    border-radius: 10px;
+    margin-top: 30px;
+
+}
+
+.zhong:hover {
+    box-shadow: 8px 9px 10px #c2c2c2;
+}
+
+.xiao-l {
+    width: 200px;
+    height: 150px;
+    float: left;
+    position: relative;
+}
+
+.xiao-r {
+    width: 230px;
+    height: 150px;
+    text-align: left;
+    float: right;
+}
+
+.four-under {
+    width: 810px;
+    height: 250px;
+    margin: 15px auto;
+}
+
+.four-under-l {
+    width: 350px;
+    float: left;
+    padding-left: 50px;
+}
+
+.four-under-l h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.four-under-r {
+    width: 400px;
+    float: left;
+    height: 100px;
+}
+
+.fur-x {
+    float: left;
+    width: 200px;
+    height: 50px;
+}
+
+.fur-x img {
+    float: left;
+}
+
+.up {
+    width: 800px;
+    height: 50px;
+    margin: 0 auto;
+}
+
+footer {
+    background-color: #21367f;
+    width: 100%;
+    height: 100px;
+    margin-top: -10px;
+}
+
+footer p {
+    text-align: center;
+    font-size: 25px;
+    padding: 30px;
+    color: #96a0c8;
+}

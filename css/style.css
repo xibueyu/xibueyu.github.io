@@ -548,3 +548,75 @@ footer p {
     padding: 30px;
     color: #96a0c8;
 }
+
+/* ==========新增手机适配，放在style.css文件最底部========== */
+/* 图片全部自适应，不会溢出屏幕 */
+img{
+    max-width:100%;
+    height:auto;
+}
+
+/* 小于768px手机屏幕生效 */
+@media screen and (max-width:768px){
+    /* 所有原来写死980、1000px的盒子，改成自适应 */
+    .header-in,
+    .nav-in,
+    .one-one,
+    .one-main,
+    .two-main,
+    .three-main-top,
+    .three-main-under,
+    .three-main-zhong,
+    .four-main,
+    .four-under{
+        width:96%;
+        margin:0 auto;
+    }
+
+    /* 导航栏：取消固定宽，改成纵向堆叠 */
+    .nav-in{
+        position:static;
+        margin-left:0;
+    }
+    .nav-in>ul>li{
+        width:100%;
+        float:none;
+    }
+
+    /* 首页左右两栏，手机取消浮动，从上往下排 */
+    .one-lunbo,.one-zi,.om-l,.om-r{
+        float:none;
+        width:100%;
+        margin:10px 0;
+    }
+
+    /* 轮播原来固定600px，手机自适应 */
+    .swiper-container,.swiper-container img{
+        width:100%;
+        height:auto;
+    }
+
+    /* 各个页面浮动图片全部取消浮动 */
+    .two-main img,.tz-l,.tz-r .tzr-x{
+        float:none;
+        width:100%;
+        padding:10px 0;
+    }
+
+    /* 关于我们页面卡片取消浮动，一竖排 */
+    .zhong{
+        float:none;
+        width:98%;
+        margin:15px auto;
+    }
+
+    footer p{
+        font-size:16px;
+        padding:15px;
+    }
+/* 处理B站视频iframe */
+    iframe{
+        width:100% !important;
+    }
+
+}

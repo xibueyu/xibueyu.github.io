@@ -630,20 +630,47 @@ body {
         display:none;
     }
 
-    /* three.html生活应用，重点修复1100px宽盒子溢出 */
-    .three-main-top,.three-main-under{
-        width:96%;
-        margin:0 auto;
+    /* three.html生活应用 */
+    .three-main-top,
+    .three-main-under,
+    .three-main-zhong {
+        width: 96%;
+        max-width: 100%;
+        height: auto;
+        margin: 15px auto;
+        float: none;
+        display: block;
+        overflow: hidden;
     }
-    .three-main-zhong{
-        width:96%;
-        height:auto;
+
+    .three-main-zhong > div,
+    .three-main-top > div,
+    .three-main-under > div {
+        float: none;
+        width: 100%;
+        margin: 10px 0;
     }
-    .tz-l,.tz-r .tzr-x{
-        float:none;
-        width:100%;
-        margin:10px 0;
+
+    .tz-l,
+    .tz-r,
+    .tzr-x,
+    .square-container,
+    .three-shou {
+        float: none;
+        width: 100%;
+        margin: 15px 0;
     }
+
+    .tz-l img,
+    .tz-r img,
+    .tzr-x img,
+    .square-container img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+
     .square-container{
         width:96%;
         height:auto;
@@ -655,23 +682,642 @@ body {
     }
 
     /* four.html关于我们 */
-    .four-main,.four-under{
-        width:96%;
-        height:auto;
-        margin:0 auto;
+    .four-main,
+    .four-under {
+        width: 96%;
+        max-width: 100%;
+        height: auto;
+        margin: 15px auto;
+        float: none;
+        display: block;
+        overflow: hidden;
     }
-    .zhong{
-        float:none;
-        width:100%;
-        margin:15px 0;
+
+    .four-main > div,
+    .four-under > div {
+        float: none;
+        width: 100%;
+        margin: 12px 0;
     }
-    .xiao-l,.xiao-r,.four-under-l,.four-under-r,.fur-x{
-        float:none;
-        width:100%;
+
+    .zhong,
+    .xiao-l,
+    .xiao-r,
+    .four-under-l,
+    .four-under-r,
+    .fur-x {
+        float: none;
+        width: 100%;
+        margin: 15px 0;
     }
+
+    .zhong img,
+    .xiao-l img,
+    .xiao-r img,
+    .four-under-l img,
+    .four-under-r img,
+    .fur-x img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
 
     footer p{
         font-size:16px;
         padding:15px;
+    }
+}
+
+/* ==========================================================================
+   响应式补丁（手机 / 平板 / 浏览器放大到 175%~250% 都适用）
+   --------------------------------------------------------------------------
+   思路：
+   1) 桌面端外观保持不变，只在窄屏时改成流式布局；
+   2) 去掉写死的像素宽度和绝对定位，避免内容互相压住；
+   3) 图片统一 max-width:100%，并用 object-fit 防止变形/被裁没。
+   断点：1200 / 900 / 560
+   ========================================================================== */
+
+/* ------------------------- 桌面端也顺手加固（不改外观） ------------------------- */
+
+/* 首页左侧新闻框原来写死 height:310px，条目多了最后一条会溢出到框外 */
+.one-zi {
+    height: auto;
+    min-height: 310px;
+}
+
+.one-one {
+    height: auto;
+    min-height: 400px;
+}
+
+/* 头部：横幅改为相对定位容器，搜索框钉在右下角（等效于原来的 margin-top:300px，
+   但放大后不会因为固定 margin 把搜索框挤出可视区）
+   注意：这里【不动】背景图尺寸，保持桌面端原始观感；只在窄屏媒体查询里才改成 cover */
+.header-in {
+    position: relative;
+    max-width: 100%;
+}
+
+.search {
+    position: absolute;
+    right: 15px;
+    bottom: 40px;
+    float: none;
+    margin: 0;
+}
+
+/* 导航：原来的 left:50% + margin-left:-400px 本身就偏（980 宽的盒子只往左推 400，
+   实际右偏 90px），所以放大后看着"整体偏向一边"。
+   这里改成标准的 margin:0 auto 居中，任何宽度都和横幅对齐 */
+.nav-in {
+    position: relative;
+    left: auto;
+    margin: 0 auto;
+    width: 980px;
+    max-width: 100%;
+    display: block;
+}
+
+.nav-in > ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.nav-in > ul > li {
+    position: relative;
+    width: auto;
+    flex: 0 0 200px;
+    max-width: 100%;
+    float: none;
+    text-align: center;
+}
+
+/* 下拉菜单：淡蓝渐变版本（你要的那版），宽度改为“贴合文字”，
+   不再用 100% / 180px 这种固定宽度 —— 所以不会比菜单文字宽出一大块。
+   居中到菜单文字下方，top:100% 保证鼠标从菜单移下来时 hover 不断。 */
+.nav-in > ul > li > ul {
+    position: absolute;          /* 不依赖 :hover 才给 absolute，避免定位失效 */
+    left: 50%;
+    transform: translateX(-50%);
+    top: 100%;
+    width: auto;
+    min-width: 0;
+    padding: 4px 0;
+    box-sizing: border-box;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .97), rgba(206, 220, 238, .97));
+    box-shadow: 0 8px 18px rgba(20, 40, 80, .18);
+    border-radius: 0 0 8px 8px;
+}
+
+.nav-in > ul > li > ul > li {
+    width: auto;
+    padding: 4px 16px;
+    font-size: 15px;
+    line-height: 1.9;
+    white-space: nowrap;
+    color: #1c2b4a;
+}
+
+/* ------------------------------ ≤1200px：全部改为流式 ------------------------------ */
+@media screen and (max-width: 1200px) {
+
+    .header-in {
+        width: 100%;
+    }
+
+    .one-one,
+    .one-main,
+    .two-main,
+    .three-main-top,
+    .three-main-under,
+    .three-main-zhong,
+    .four-main,
+    .four-under,
+    .up {
+        width: calc(100% - 40px);
+        max-width: 980px;
+        height: auto;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .three-main-zhong,
+    .four-main,
+    .four-under {
+        height: auto;
+    }
+
+    /* 右侧悬浮条在中等宽度就会压到正文，直接不显示 */
+    .R-float {
+        display: none;
+    }
+
+    /* 轮播用容器宽度自适应 */
+    .one-lunbo {
+        width: calc(100% - 320px);
+    }
+
+    .om-r {
+        margin-right: 0;
+    }
+
+    .om-r img {
+        width: 100%;
+        max-width: 280px;
+    }
+
+    /* 三页面：方块翻转区宽度跟随容器 */
+    .square-container {
+        width: min(750px, calc(100% - 40px));
+        max-width: 100%;
+        height: auto;
+        aspect-ratio: 750 / 460;
+        margin: 40px auto;
+    }
+
+    .square {
+        height: 100%;
+    }
+
+    .square img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .three-tou {
+        width: calc(100% - 40px);
+        max-width: 800px;
+        height: auto;
+    }
+
+    /* 三页面：原来绝对定位到 right:200px，窄屏会盖住文字 → 回到正常流 */
+    .three-shou {
+        position: static;
+        width: 300px;
+        max-width: 100%;
+        margin: 20px auto;
+    }
+
+    .three-shou img {
+        width: 100%;
+    }
+
+    /* 四页面：卡片里的图标原来是绝对定位，窄屏会压住文字 → 回到正常流 */
+    .zhong {
+        width: calc(50% - 24px);
+        max-width: 100%;
+        height: auto;
+        min-height: 170px;
+    }
+
+    .four-main img {
+        position: static;
+        width: 100px;
+        height: 100px;
+        margin: 12px auto;
+    }
+
+    .xiao-l {
+        height: auto;
+        text-align: center;
+    }
+}
+
+/* ------------------------------ ≤900px：单列布局 ------------------------------ */
+@media screen and (max-width: 900px) {
+
+    /* 头部横幅：给一个固定但更矮的高度，图片始终可见 */
+    .header {
+        height: auto;
+    }
+
+    .header-in {
+        width: 100%;
+        height: 220px;
+    }
+
+    .search {
+        position: static;
+        margin: 10px auto 16px;
+        float: none;
+        width: 199px;
+    }
+
+    /* 导航：4 个菜单平分一行，导航条高度跟着内容走（这是原来被压住的关键） */
+    .nav {
+        height: auto;
+        min-height: 44px;
+        padding: 6px 0;
+    }
+
+    .nav-in {
+        width: 100%;
+        position: static;
+        margin: 0;
+    }
+
+    .nav-in > ul > li {
+        flex: 1 1 25%;
+        width: 25%;
+        height: 44px;
+        line-height: 44px;
+        float: none;
+    }
+
+    .nav-in a {
+        font-size: 14px;
+    }
+
+    /* 下拉菜单沿用上面的“贴合文字 + 居中”规则，这里不重复定义 */
+
+    /* 首页：上下两栏 */
+    .one-one,
+    .one-main,
+    .two-main,
+    .three-main-top,
+    .three-main-under,
+    .three-main-zhong,
+    .four-main,
+    .four-under {
+        width: calc(100% - 32px);
+        max-width: 100%;
+        height: auto;
+        margin: 15px auto;
+        padding: 0;
+    }
+
+    .one-zi,
+    .one-lunbo,
+    .om-l,
+    .om-r,
+    .tz-l,
+    .tz-r,
+    .four-under-l,
+    .four-under-r,
+    .zhong,
+    .four-zi {
+        float: none;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        margin: 12px 0;
+    }
+
+    .one-zi {
+        padding-bottom: 10px;
+    }
+
+    .one-zi ul li {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    /* 轮播：内联样式写死了 600×300，这里用 !important 覆盖 */
+    .one-lunbo {
+        width: 100%;
+    }
+
+    .swiper-container,
+    .swiper-container img {
+        width: 100% !important;
+        height: auto !important;
+    }
+
+    .om-l p {
+        line-height: 1.8;
+        padding: 6px 10px;
+        letter-spacing: 1px;
+    }
+
+    .om-r {
+        text-align: center;
+    }
+
+    .om-r img {
+        width: 100%;
+        max-width: 320px;
+        margin: 8px auto;
+        display: block;
+    }
+
+    /* 二页面 */
+    .two-main img {
+        float: none;
+        width: 100%;
+        height: auto;
+        padding: 10px 0;
+    }
+
+    .two-main iframe {
+        height: 320px;
+    }
+
+    /* 三页面 */
+    .three-tou {
+        width: calc(100% - 32px);
+        height: auto;
+        margin: 10px auto;
+    }
+
+    .square-container {
+        width: calc(100% - 32px);
+        max-width: 520px;
+        height: auto;
+        aspect-ratio: 750 / 460;
+        margin: 30px auto;
+    }
+
+    .three-shou {
+        position: static;
+        width: 100%;
+        max-width: 420px;
+        margin: 20px auto;
+    }
+
+    .tz-r {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding-top: 0;
+    }
+
+    .tzr-x {
+        float: none;
+        width: calc(50% - 4px);
+        height: auto;
+        aspect-ratio: 350 / 250;
+        margin: 0;
+    }
+
+    .tz-l img,
+    .tz-r img,
+    .tzr-x img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        padding: 0;
+        border-radius: 12px;
+    }
+
+    .tz-l img {
+        height: auto;
+        padding: 0;
+        border-radius: 12px;
+    }
+
+    /* 四页面 */
+    .four-zi {
+        width: 100%;
+        margin: 0 auto;
+        padding: 0 16px;
+    }
+
+    .four-zi h2 {
+        padding-top: 30px;
+        font-size: 24px;
+        text-indent: 0;
+        text-align: center;
+    }
+
+    .four-zi p {
+        font-size: 15px;
+        text-align: center;
+    }
+
+    .four-main {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        justify-content: center;
+        padding: 0 16px;
+    }
+
+    .four-main > a {
+        width: 100%;
+        max-width: 520px;
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .zhong {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        width: 100%;
+        min-height: 0;
+        padding: 14px;
+        margin: 0;
+        border: 1px solid #adadad99;
+    }
+
+    .xiao-l {
+        flex: 0 0 84px;
+        width: 84px;
+        height: auto;
+        text-align: center;
+    }
+
+    .four-main img {
+        position: static;
+        width: 84px;
+        height: 84px;
+        margin: 0 auto;
+        display: block;
+    }
+
+    .xiao-r {
+        flex: 1 1 auto;
+        width: auto;
+        max-width: 100%;
+        height: auto;
+        float: none;
+        text-align: left;
+    }
+
+    .xiao-r h2 {
+        font-size: 18px;
+        margin: 0 0 6px;
+    }
+
+    .xiao-r p {
+        font-size: 14px;
+        line-height: 1.7;
+        color: #7a7a7a;
+    }
+
+    .four-under {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 0 16px;
+    }
+
+    .four-under-l,
+    .four-under-r {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        padding: 0;
+    }
+
+    .four-under-r {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .fur-x {
+        float: none;
+        width: calc(50% - 5px);
+        height: auto;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .fur-x img {
+        float: none;
+        width: 48px;
+        height: 48px;
+    }
+
+    .up {
+        width: 100%;
+        height: auto;
+        text-align: center;
+        margin: 18px 0;
+    }
+
+    footer {
+        height: auto;
+        margin-top: 0;
+    }
+
+    footer p {
+        font-size: 15px;
+        padding: 18px 12px;
+        line-height: 1.7;
+    }
+}
+
+/* ------------------------------ ≤560px：再压一层 ------------------------------ */
+@media screen and (max-width: 560px) {
+
+    .header-in {
+        height: 170px;
+    }
+
+    /* 导航两行两列，字体再小一点 */
+    .nav-in > ul > li {
+        flex: 1 1 50%;
+        width: 50%;
+        height: 40px;
+        line-height: 40px;
+    }
+
+    .nav-in a {
+        font-size: 13px;
+    }
+
+    .one-zi img,
+    .three-tou img {
+        width: 100%;
+        display: block;
+    }
+
+    .square-container {
+        max-width: 100%;
+        margin: 20px auto;
+    }
+
+    .tzr-x {
+        width: 100%;
+    }
+
+    /* 卡片：图标在上、文字在下 */
+    .zhong {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .xiao-r {
+        text-align: center;
+    }
+
+    .fur-x {
+        width: 100%;
+    }
+
+    .four-zi h2 {
+        font-size: 20px;
+    }
+
+    .four-zi p {
+        font-size: 14px;
+    }
+}
+
+/* 手机横屏/触屏设备：避免 hover 效果卡住 */
+@media (hover: none) {
+    .square:hover {
+        transform: none;
+    }
+
+    .tz-r img:hover,
+    .two-main img:hover {
+        transform: none;
+    }
+
+    /* 触屏没有 hover，子菜单展开不了，直接不占位（桌面端/浏览器放大不受影响） */
+    .nav-in > ul > li > ul {
+        display: none;
     }
 }

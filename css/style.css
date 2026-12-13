@@ -938,9 +938,13 @@ body {
         height: auto;
     }
 
+    /* 头部横幅：窄屏必须让背景图等比铺满并居中，否则 1000px 的图会从左上角开始被裁掉一半 */
     .header-in {
         width: 100%;
         height: 220px;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
     }
 
     .search {
@@ -950,17 +954,22 @@ body {
         width: 199px;
     }
 
-    /* 导航：4 个菜单平分一行，导航条高度跟着内容走（这是原来被压住的关键） */
+    /* 导航：4 个菜单平分一行，导航条高度跟着内容走（这是原来被压住的关键）
+       上下各留一点内边距，两行菜单不会贴着渐变条的边 */
     .nav {
         height: auto;
         min-height: 44px;
-        padding: 6px 0;
+        padding: 8px 0 12px;
     }
 
     .nav-in {
         width: 100%;
         position: static;
         margin: 0;
+    }
+
+    .nav-in > ul {
+        row-gap: 2px;
     }
 
     .nav-in > ul > li {
@@ -1019,7 +1028,7 @@ body {
         line-height: 1.8;
     }
 
-    /* 轮播：内联样式写死了 600×300，这里用 !important 覆盖 */
+    /* 轮播：保持上一版（width:100% + height:auto），不做改动 */
     .one-lunbo {
         width: 100%;
     }

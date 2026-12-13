@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>科技改变生活</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/swiper.min.css">
+    <style>
+        .swiper-container,
+        .swiper-container img {
+            width: 600px;
+            height: 300px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 头部 -->
+    <div class="header">
+        <!-- 内部居中盒子 -->
+        <div class="header-in">
+            <div class="search">
+                <input type="text" name="" id="" value="请输入内容...">
+                <button></button>
+            </div>
+        </div>
+    </div>
+    <!-- 导航栏 -->
+    <div class="nav">
+        <div class="nav-in">
+            <ul>
+                <li><a href="index.html" target="_blank">首页</a></li>
+                <li>
+                    <a href="subpage/two.html" target="_blank">科技领域▼</a>
+                    <ul>
+                        <li>•　智能机器人</li>
+                        <li>•　VR虚拟现实</li>
+                        <li>•　AI人工智能</li>
+                        <li>•　全息投影</li>
+                        <li>...</li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="subpage/three.html" target="_blank">生活应用▼</a>
+                    <ul>
+                        <li>•　居家生活</li>
+                        <li>•　交通出行</li>
+                        <li>•　医疗保健</li>
+                        <li>•　教育学习</li>
+                        <li>•　娱乐消费</li>
+                        <li>...</li>
+                    </ul>
+                </li>
+                <li><a href="subpage/four.html" target="_blank">关于我们</a></li>
+            </ul>
+        </div>
+    </div>
+    <!-- 轮播图 -->
+    <div class="one-one">
+        <div class="one-zi">
+            <img src="images/1-wen.jpg" alt="">
+            <ul>
+                <li><a href="http://finance.people.com.cn/n1/2025/0103/c1004-40394445.html">•　港口码头吹来智慧的“风”</a></li>
+                <li><a href="https://news.cctv.com/2025/01/02/ARTIXjqX9wKXS5TCs4W6IptA250102.shtml">•　华龙一号核电技术强在哪？聚焦中国核电之光</a></li>
+                <li><a href="https://news.nankai.edu.cn/mtnk/system/2025/01/03/030065354.shtml">•　钻研理论物理六十余载 他依然乐在其中</a></li>
+                <li><a href="https://www.chsi.com.cn/jyzx/202501/20250103/2293349397.html">•　人工智能：来自科学，改变科学</a></li>
+                <li><a href="https://m.gmw.cn/2025-01/02/content_1303937544.htm">•　2024年全国平均气温再创新高</a></li>
+                <li><a href="http://health.people.com.cn/n1/2025/0101/c14739-40393485.html">•　叮咚！2025年第一份健康“礼物”来了！</a></li>
+            </ul>
+        </div>
+        <div class="one-lunbo">
+            <script src="js/swiper.min.js"></script>
+            <div class="swiper-container">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><img src="images/LB1.jpg" alt=""></div>
+                    <div class="swiper-slide"><img src="images/LB2.png" alt=""></div>
+                    <div class="swiper-slide"><img src="images/LB3.jpg" alt=""></div>
+                    <div class="swiper-slide"><img src="images/LB4.jpg" alt=""></div>
+                    <div class="swiper-slide"><img src="images/LB5.jpg" alt=""></div>
+                </div>
+                <!-- 如果需要分页器 -->
+                <div class="swiper-pagination"></div>
+
+                <!-- 如果需要导航按钮 -->
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-button-next"></div>
+
+                <!-- 如果需要滚动条 -->
+                <div class="swiper-scrollbar"></div>
+            </div>
+            <script>
+                var mySwiper = new Swiper('.swiper-container', {//名字要一致＋-container播放器
+                    //调节自动播放
+                    autoplay: {
+                        delay: 1000,
+                        stopOnLastSlide: false,
+                        disableOnInteraction: false,
+                    },//disableOnInteraction: false,不能交互语句，双否定为肯定（可以交互）
+                    direction: 'horizontal', // 水平切换选项
+                    loop: true, // 循环模式选项
+
+                    // 如果需要分页器
+                    pagination: {
+                        el: '.swiper-pagination',
+                        clickable: true,
+                        //点击分页器跳动
+                    },
+
+                    // 如果需要前进后退按钮
+                    navigation: {
+                        nextEl: '.swiper-button-next',
+                        prevEl: '.swiper-button-prev',
+                    },
+
+                    // 如果需要滚动条
+                    scrollbar: {
+                        el: '.swiper-scrollbar',
+                    },
+                })    
+            </script>
+        </div>
+    </div>
+    <div class="one-main">
+        <div class="om-l">
+            <h2>　　　时政要闻</h2>
+            <p><a href="https://www.most.gov.cn/kjbgz/202412/t20241230_192810.html">科技部举行2024年宪法宣誓仪式</a></p>
+            <p><a href="https://www.most.gov.cn/kjbgz/202412/t20241231_192820.html">科技部党组成员、副部长林新赴四川省宜宾市屏山县调研指导定点帮扶工作</a></p>
+            <p><a href="https://news.sciencenet.cn/htmlnews/2024/12/536681.shtm">科技部发布2023年度全国科普统计数据</a></p>
+            <p><a href="https://www.most.gov.cn/kjbgz/202412/t20241226_192788.html">科技部举办2024年新录用新聘用人员初任培训班</a></p>
+            <p><a href="https://www.most.gov.cn/kjbgz/202412/t20241226_192770.html">中国科技评估与成果管理研究会年会暨科技评估协作发展大会在苏州举办</a></p>
+            <p><a href="https://www.most.gov.cn/kjbgz/202412/t20241226_192769.html">2024中日高层次科学家交流研讨活动（环境与可持续发展专场）在日本仙台成功举办</a></p>
+            <p><a href="https://www.most.gov.cn/dfkj/bj/zxdt/202501/t20250103_192839.html">第十届中国人工智能大会（CCAI2024）发布北京成果</a></p>
+            <p><a href="https://item.btime.com/21o06hsq2plvpk1v9cde9o5p6ne">《北京人工智能人皮书（2024）》12月14号发布</a></p>
+        </div>
+        <div class="om-r">
+            <img src="images/one1.jpg" alt="">
+            <img src="images/one2.jpg" alt="">
+            <img src="images/one3.jpg" alt="">
+        </div>
+    </div>
+    <div class="up"> 
+        <button><a href="#">返回顶部</a></button>
+    </div>
+    <footer>
+        <p>姓名：    班级：24软件1班    学号:20245533142</p>
+    </footer>
+
+</body>
+
+</html>
